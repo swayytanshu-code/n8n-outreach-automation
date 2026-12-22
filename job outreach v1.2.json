@@ -1,0 +1,547 @@
+{
+  "name": "job outreach v1.2",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "minutes",
+              "minutesInterval": 1
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        0,
+        128
+      ],
+      "id": "0889b320-cce7-4385-991f-7a9c72c36f66",
+      "name": "Schedule Trigger"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1Q09er_KhJwCcOeeXYl-uOhWFPskhlv1xbG48cBsEPpY",
+          "mode": "list",
+          "cachedResultName": "System outreach",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Q09er_KhJwCcOeeXYl-uOhWFPskhlv1xbG48cBsEPpY/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Q09er_KhJwCcOeeXYl-uOhWFPskhlv1xbG48cBsEPpY/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        208,
+        128
+      ],
+      "id": "e015e952-df7d-42ff-9095-e3a577fed556",
+      "name": "Get row(s) in sheet1",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "TEZ4ux98J4DJVbLj",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "dfe0a151-2eba-4f07-b77c-b30631d9e989",
+              "leftValue": "={{ $json.ok }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        656,
+        128
+      ],
+      "id": "7380cfdf-1628-44c8-b8e2-450ccf273627",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "operation": "download",
+        "fileId": {
+          "__rl": true,
+          "value": "={{ $json.cv_id }}",
+          "mode": "id"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        912,
+        0
+      ],
+      "id": "4a99930f-1bd8-4941-aafe-25649fef9291",
+      "name": "Download file",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "sT1ghhqBxrDUdvox",
+          "name": "Google Drive account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "draft",
+        "subject": "={{ $json.subject }}",
+        "message": "={{ $json.body }}",
+        "options": {
+          "attachmentsUi": {
+            "attachmentsBinary": [
+              {
+                "property": "data"
+              }
+            ]
+          },
+          "sendTo": "={{ $json.to }}"
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        1104,
+        0
+      ],
+      "id": "faf8c40c-84a6-412c-b02d-b7eae6f1df8e",
+      "name": "Create a draft",
+      "webhookId": "93de870b-aaf0-465c-b44a-dc90f371d3a3",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "O6gXkAMUja2iZkls",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1Q09er_KhJwCcOeeXYl-uOhWFPskhlv1xbG48cBsEPpY",
+          "mode": "list",
+          "cachedResultName": "System outreach",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Q09er_KhJwCcOeeXYl-uOhWFPskhlv1xbG48cBsEPpY/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Q09er_KhJwCcOeeXYl-uOhWFPskhlv1xbG48cBsEPpY/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "STATUS": "Pending",
+            "row_number": "={{ $('Prepare Rows').item.json.row_number }}"
+          },
+          "matchingColumns": [
+            "row_number"
+          ],
+          "schema": [
+            {
+              "id": "POC NAME",
+              "displayName": "POC NAME",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "POC POSITION",
+              "displayName": "POC POSITION",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "POC SENIORITY",
+              "displayName": "POC SENIORITY",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "POC EMAIL",
+              "displayName": "POC EMAIL",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "MAIL TYPE",
+              "displayName": "MAIL TYPE",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "COMPANY NAME",
+              "displayName": "COMPANY NAME",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "MY ROLE",
+              "displayName": "MY ROLE",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "STATUS",
+              "displayName": "STATUS",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "ROW ID",
+              "displayName": "ROW ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1280,
+        0
+      ],
+      "id": "33932537-eae5-40fe-91f3-e714856c9535",
+      "name": "Update row in sheet1",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "TEZ4ux98J4DJVbLj",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const CV_IDS = { BA: \"1SfENXB519O7eUOmSy860ZShaeQQlyYcr\", BDR: \"1vwZcA8IKZft4erd0rdTd6dwbsJcOVfVJ\" };\n\nconst clean = v => String(v ?? \"\").trim();\nconst emailOk = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/;\nconst rows = $input.all().map(i => i.json).filter(r => r.row_number);\n\nconst subjects = {\n  administrative: \"Let's grow your company together!\",\n  intermediate: \"Looking to work in your team!\",\n  junior: \"Requesting a referral from you!\"\n};\n\nconst makeBody = (name, company) => ({\nBA: `Hi ${name},\n\nI'm a final-year student at Hindu College, Delhi University, pursuing English Honours. I plan to work after my graduation and am therefore looking for an internship or a job opportunity to enter the industry and support myself.\n\nI believe I can add value to ${company} by applying my skills wherever they are most useful to your team. I am particularly interested in and skilled in consulting, business analysis, problem-solving, PR and communication, outreach, writing, design and marketing. However, I am open to other opportunities where I can contribute, grow and learn.\n\nI have attached my CV and BA portfolio for your reference:\n\nhttps://app.notion.com/p/Swetanshu-Raj-Portfolio-3ad71fd2b44880c8a1edf1ac4d648892?source=copy_link\n\nIf my profile interests you, I would be happy to hop on a call or continue the conversation over email. Thank you for your time. I hope to hear from you soon!\n\nRegards,\nSwetanshu`,\nBDR: `Hi ${name},\n\nRecently, I came across what your team is building at ${company}. I aim to help businesses expand by developing their strategies, researching prospects, managing Ideal Customer Profiles (ICPs) and conducting outreach that contributes to direct revenue generation.\n\nI'm early in my BDR career, and I can help your team build a pipeline by managing customer research and relationships, developing outbound messaging and handling follow-ups.\n\nWould you be open to a brief conversation about whether you're hiring a junior BDR or would be interested in using my independent assistance within your team?\n\nI'd also be grateful if you could refer me to any relevant internal or external openings.\n\nRegards,\nSwetanshu`\n});\n\nconst keyOf = r => clean(r[\"POC EMAIL\"]).toLowerCase() + \"|\" + clean(r[\"MY ROLE\"]).toUpperCase();\nconst out = [];\n\nfor (const r of rows) {\n  if (clean(r[\"STATUS\"]) !== \"\") continue;   // already handled, skip\n\n  const name = clean(r[\"POC NAME\"]);\n  const position = clean(r[\"POC POSITION\"]);\n  const sen = clean(r[\"POC SENIORITY\"]).toLowerCase();\n  const email = clean(r[\"POC EMAIL\"]).toLowerCase();\n  const type = clean(r[\"MAIL TYPE\"]).toLowerCase();\n  const company = clean(r[\"COMPANY NAME\"]);\n  const role = clean(r[\"MY ROLE\"]).toUpperCase();\n  const errors = [];\n\n  if (!name) errors.push(\"POC NAME empty\");\n  if (!position) errors.push(\"POC POSITION empty\");\n  if (!subjects[sen]) errors.push(\"POC SENIORITY must be Administrative, Intermediate or Junior\");\n  if (!emailOk.test(email)) errors.push(\"POC EMAIL invalid\");\n  if (type !== \"individual\" && type !== \"company\") errors.push(\"MAIL TYPE must be Individual or Company\");\n  if (!company) errors.push(\"COMPANY NAME empty\");\n  if (role !== \"BA\" && role !== \"BDR\") errors.push(\"MY ROLE must be BA or BDR\");\n\n  const isTeam = name.toLowerCase().endsWith(\" team\");\n  if (type === \"company\" && (!isTeam || position.toLowerCase() !== \"n/a\"))\n    errors.push(\"Company mail needs name '[Company] team' and position N/A\");\n  if (type === \"individual\" && (isTeam || position.toLowerCase() === \"n/a\"))\n    errors.push(\"Individual mail needs a person's name and real position\");\n\n  // duplicate: same email + same role already drafted/sent, or an earlier row in this run\n  if (errors.length === 0) {\n    const dup = rows.some(o => o.row_number !== r.row_number && keyOf(o) === keyOf(r) && (\n      [\"pending\", \"sent\"].includes(clean(o[\"STATUS\"]).toLowerCase()) ||\n      (clean(o[\"STATUS\"]) === \"\" && o.row_number < r.row_number)));\n    if (dup) errors.push(\"Duplicate email + role\");\n  }\n\n  out.push({ json: {\n    row_number: r.row_number,\n    ok: errors.length === 0,\n    error: errors.join(\"; \"),\n    to: email,\n    subject: subjects[sen] || \"\",\n    body: errors.length === 0 ? makeBody(name, company)[role] : \"\",\n    cv_id: CV_IDS[role] || \"\"\n  }});\n}\nreturn out;"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        432,
+        128
+      ],
+      "id": "4a5b8cef-ddcb-4895-9fe9-e754316da3b7",
+      "name": "Prepare Rows"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1Q09er_KhJwCcOeeXYl-uOhWFPskhlv1xbG48cBsEPpY",
+          "mode": "list",
+          "cachedResultName": "System outreach",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Q09er_KhJwCcOeeXYl-uOhWFPskhlv1xbG48cBsEPpY/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Q09er_KhJwCcOeeXYl-uOhWFPskhlv1xbG48cBsEPpY/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "row_number": "={{ $json.row_number }}",
+            "STATUS": "ERROR!!"
+          },
+          "matchingColumns": [
+            "row_number"
+          ],
+          "schema": [
+            {
+              "id": "POC NAME",
+              "displayName": "POC NAME",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "POC POSITION",
+              "displayName": "POC POSITION",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "POC SENIORITY",
+              "displayName": "POC SENIORITY",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "POC EMAIL",
+              "displayName": "POC EMAIL",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "MAIL TYPE",
+              "displayName": "MAIL TYPE",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "COMPANY NAME",
+              "displayName": "COMPANY NAME",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "MY ROLE",
+              "displayName": "MY ROLE",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "STATUS",
+              "displayName": "STATUS",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "ROW ID",
+              "displayName": "ROW ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        880,
+        224
+      ],
+      "id": "1454c8b3-0840-4c64-a21c-b97e06e7e2b8",
+      "name": "Update row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "TEZ4ux98J4DJVbLj",
+          "name": "Google Sheets account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet1": {
+      "main": [
+        [
+          {
+            "node": "Prepare Rows",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Download file",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Update row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Download file": {
+      "main": [
+        [
+          {
+            "node": "Create a draft",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create a draft": {
+      "main": [
+        [
+          {
+            "node": "Update row in sheet1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Rows": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "f6bbaa50-af2b-4293-b956-7938bff5a4a4",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "22b6e614349faf571a65a612d4a5d0eae7090208f20586e9693f6e482edd55ed"
+  },
+  "nodeGroups": [],
+  "id": "yfjJeDSu2hxBGaj7",
+  "tags": []
+}
